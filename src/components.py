@@ -209,36 +209,33 @@ class MaterialDialog(QDialog):
         scrim_layout = QVBoxLayout(self.scrim)
         scrim_layout.setAlignment(Qt.AlignCenter)
         
-        self.frame = Frame(variant="surface_container", padding=24)
+        self.frame = Frame(variant="surface_container", padding=24, spacing=15)
         self.frame.setFixedWidth(400)
         self.frame.setStyleSheet(f"QFrame {{ background-color: {COLORS['surface_container_high']}; border-radius: {RADIUS.get('extra_large', 28)}px; }}")
-        
-        f_layout = QVBoxLayout(self.frame)
-        f_layout.setSpacing(15)
-        
+
         lbl_title = QLabel(title)
         lbl_title.setStyleSheet(f"font-size: 20px; font-weight: 500; color: {COLORS['on_surface']}; background: transparent;")
-        
+
         lbl_text = QLabel(text)
         lbl_text.setWordWrap(True)
         lbl_text.setStyleSheet(f"font-size: 14px; color: {COLORS['on_surface_variant']}; background: transparent;")
-        
+
         btn_layout = QHBoxLayout()
         btn_layout.addStretch()
-        
+
         if is_confirm:
             btn_no = Button("No", variant="text")
             btn_no.clicked.connect(self.reject)
             btn_layout.addWidget(btn_no)
-            
+
         btn_ok = Button("OK" if not is_confirm else "Yes", variant="primary")
         btn_ok.clicked.connect(self.accept)
         btn_layout.addWidget(btn_ok)
-        
-        f_layout.addWidget(lbl_title)
-        f_layout.addWidget(lbl_text)
-        f_layout.addSpacing(10)
-        f_layout.addLayout(btn_layout)
+
+        self.frame.add(lbl_title)
+        self.frame.add(lbl_text)
+        self.frame.layout.addSpacing(10)
+        self.frame.add_layout(btn_layout)
         
         scrim_layout.addWidget(self.frame)
         
