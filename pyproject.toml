@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "MitgitFramework"
+version = "0.1.0"
+description = "Lightweight Material Design 3 UI framework for PyQt5 applications."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+dependencies = [
+    "PyQt5",
+    "PyYAML",
+]
+
+[project.urls]
+Repository = "https://github.com/mitgit1/mitgitframework"
+
+[tool.setuptools]
+packages = ["MitgitFramework"]
+package-dir = { MitgitFramework = "src" }
+
+[tool.setuptools.package-data]
+MitgitFramework = ["themes/*.xml"]
